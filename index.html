@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Karaoke Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span>🎤</span> KaraokeTube
+            </div>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Cerca video karaoke...">
+                <button class="search-button">🔍 Cerca</button>
+            </div>
+            <div class="user-actions">
+                <!-- Rimuoviamo il pulsante preferiti problematico -->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Player Section -->
+            <section class="player-section">
+                <div class="video-player">
+                    <div id="player-status" class="player-status">
+                        <div class="status-icon">🔄</div>
+                        <div class="status-text">Caricamento player...</div>
+                    </div>
+                    <div id="youtube-player"></div>
+                    
+                    <div id="restricted-message" class="video-restricted">
+                        <h3>⚠️ Video non disponibile</h3>
+                        <p>Questo video non può essere riprodotto in embed.</p>
+                        <div class="restricted-actions">
+                            <button id="watch-on-youtube-btn" class="restricted-btn youtube-btn">
+                                Guarda su YouTube
+                            </button>
+                            <button id="skip-video-btn" class="restricted-btn skip-btn">
+                                Salta video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-info">
+                    <h1 class="video-title" id="now-playing">Seleziona un video per iniziare</h1>
+                    <div class="video-meta">
+                        <span id="video-views">- visualizzazioni</span>
+                        <span id="video-duration">-</span>
+                    </div>
+                    
+                    <!-- Manteniamo solo il pulsante Loop -->
+                    <div class="karaoke-controls">
+                        <button id="loop-btn" class="action-btn">🔁 Loop</button>
+                    </div>
+                </div>
+                
+                <div class="player-controls">
+                    <button class="control-btn" id="prev-btn" disabled>⏮ Precedente</button>
+                    <button class="control-btn" id="play-pause-btn" disabled>▶ Play</button>
+                    <button class="control-btn" id="next-btn" disabled>⏭ Successivo</button>
+                    <button class="control-btn" id="fullscreen-btn">⛶ Schermo intero</button>
+                    
+                    <div class="volume-control">
+                        <span class="volume-icon" id="volume-icon">🔊</span>
+                        <input type="range" id="volume-slider" min="0" max="100" value="50">
+                        <span id="volume-value">50%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Results -->
+            <section class="search-results">
+                <div class="search-results-header">
+                    <div class="search-tabs">
+                        <button class="search-tab active" data-tab="youtube">Video</button>
+                        <button class="search-tab" data-tab="karaoke">🎤 Karaoke</button>
+                    </div>
+                    
+                    <div class="karaoke-search" id="karaoke-search" style="display: none;">
+                        <h3>🎤 Ricerca Karaoke</h3>
+                        <div class="karaoke-options">
+                            <input type="text" id="karaoke-search-input" placeholder="Artista - Brano...">
+                            <button id="karaoke-search-btn">Cerca Karaoke</button>
+                        </div>
+                    </div>
+                    
+                    <h2 class="results-title" id="results-title">Risultati della ricerca</h2>
+                </div>
+                
+                <div class="search-results-content">
+                    <div id="search-results" class="empty-state">
+                        Inserisci un termine di ricerca per trovare video
+                    </div>
+                </div>
+            </section>
+
+            <!-- Queue Section -->
+            <section class="queue-section">
+                <div class="queue-header">
+                    <h2 class="queue-title">
+                        Coda Karaoke
+                        <span>
+                            <span class="queue-count" id="queue-count">0</span>
+                            <button class="clear-queue" title="Svuota coda">🗑️</button>
+                        </span>
+                    </h2>
+                </div>
+                
+                <div class="queue-container" id="queue-container">
+                    <div class="empty-state">
+                        🎵 La coda è vuota<br>
+                        <small>Aggiungi video dalla ricerca</small>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
